@@ -1,8 +1,6 @@
 // curve.glsl - control polygons of the centre curves, shared by the span
 // pass (spans.glsl) and the image pass.
 
-float gTime;
-
 #if WEAVE
 // Plain weave. Each thread runs straight across the patch and alternates its
 // control points above and below the fabric plane (z) at every crossing,

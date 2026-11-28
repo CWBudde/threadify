@@ -118,3 +118,12 @@ bench dur="3s" *args:
 bundle *args:
     go run . -bundle out/shadertoy.glsl {{args}}
     go run . -shader out/shadertoy.glsl -shot out/shadertoy_check.png -time 3 -size {{size}}
+
+# GitHub Pages site with every variant of web/variants.json in out/site, thumbnails from headless Chromium
+site:
+    tools/site/build.sh out/site
+    cd tools/site && npm ci --no-audit --no-fund && node thumbs.mjs ../../out/site
+
+# Serve out/site on http://127.0.0.1:8000
+serve-site:
+    python3 -m http.server 8000 --bind 127.0.0.1 --directory out/site

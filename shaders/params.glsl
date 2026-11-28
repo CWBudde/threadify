@@ -73,6 +73,8 @@
 
 #include "common.glsl"
 
+float gTime;  // iTime * ANIM, set by every pass
+
 // ---- strand sizes -------------------------------------------------------------
 // Ring fibres touch their neighbours and the core (ring radius * sin(pi/N) =
 // fibre radius), and the plies touch each other. PACK < 1 presses the strands

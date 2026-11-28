@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Threadify</title>
+    <link rel="icon" href="data:," />
+    <meta
+      name="description"
+      content="Raymarched GLSL yarn after Houdini's Labs Threadify: twisted plies, fibres and fuzz, woven and knitted, live in the browser."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <aside id="panel">
+      <header>
+        <h1>Threadify</h1>
+        <p>
+          Raymarched yarn after Houdini's Labs Threadify: plies, fibres and
+          fibrils twisted around a curve, with a soft fuzz.
+        </p>
+      </header>
+      <nav id="variants"></nav>
+      <footer>
+        <a href="https://github.com/CWBudde/threadify">source</a> · ← → switch ·
+        Space pause · F fullscreen · H hide
+      </footer>
+    </aside>
+    <section id="info">
+      <h2 id="title"></h2>
+      <p id="text"></p>
+      <div id="defines"></div>
+      <div id="files"></div>
+      <div id="fps"></div>
+    </section>
+    <div id="status" hidden></div>
+    <pre id="error" hidden></pre>
+    <script type="module" src="player.js"></script>
+  </body>
+</html>

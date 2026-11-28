@@ -54,6 +54,35 @@ The weave fills most of the frame and every crossing brings two threads
 within reach, so it costs about four times the loop. Supersampling is off by
 default; use `-D AA=2` for stills.
 
+## Knitting (proof of concept)
+
+`shaders/knit.glsl` puts the same yarn (`shaders/yarn.glsl`) on a knit
+stitch curve instead of the B-spline threads, after
+["In the round" by emty01](https://www.instagram.com/p/CrdWoKHIZZJ/): a band
+knitted in the round whose rows fade from red to white, with a window of each
+row pulled out straight. Every row is one periodic curve, one period per
+stitch:
+
+```text
+x = KW theta / TAU - KA sin(2 theta)   backtracks at loop heads and sinker loops
+y = row height    - KB cos(theta)      head up, sinker down
+z = KC cos(2 theta)                    legs in front, heads behind
+```
+
+Rows overlap, so each row's legs pass in front of the heads of the row below
+and its sinker loops behind them. The rows are wrapped around a ring. The
+nearest curve point comes from sampling theta around the point's own stitch
+and refining twice, for the three nearest rows only. It costs about as much
+as the weave (105 ms at 1280x720). There is no fuzz halo yet, and distances
+are scaled down conservatively, so a few thin artefacts remain.
+
+```sh
+just shot 3 -shader shaders/knit.glsl
+just shot 3 -shader shaders/knit.glsl -D FLAT=1 -D UNRAVEL=0.0   # flat stockinette patch
+```
+
+## Parameters
+
 Every parameter is a define (see `shaders/params.glsl`), e.g.
 
 ```sh
@@ -73,15 +102,34 @@ just shot 0,3     # offscreen frames into out/
 just clip 0 8     # 8 s at 60 fps into out/clip.mp4
 just bench        # frame time at 1280x720 and 2x
 just bundle       # Shadertoy export: out/shadertoy.glsl plus out/shadertoy_bufferA.glsl
+just site         # the GitHub Pages site in out/site (needs Node for the thumbnails)
+just serve-site   # ... served on http://127.0.0.1:8000
 ```
+
+## Web player
+
+[cwbudde.github.io/threadify](https://cwbudde.github.io/threadify/) plays
+every variant of `web/variants.json` (an id, a title, a shader and its
+defines) live in WebGL2, with a gallery to switch between them. The Pages
+workflow bundles each variant with the Go runner (`tools/site/build.sh`),
+then renders a thumbnail of each in headless Chromium
+(`tools/site/thumbs.mjs`, SwiftShader on CI). That also checks that every
+bundle compiles under WebGL2. Buffer A renders into a 4x32 RGBA32F target.
+The player keeps its alpha, because the spans store data there. The render
+scale adapts to the frame rate; `?scale=1` fixes it, `?v=<id>` picks a
+variant, and the arrow keys step through them.
 
 ## Layout
 
-| Path                  | Content                                                |
-| --------------------- | ------------------------------------------------------ |
-| `shaders/main.glsl`   | image pass: span masks, yarn SDF, fuzz, hairs, shading |
-| `shaders/spans.glsl`  | Buffer A: the spans of every centre curve, per frame   |
-| `shaders/curve.glsl`  | control polygons (weave and loop), Bezier helpers      |
-| `shaders/params.glsl` | every define, strand sizes, span counts                |
-| `shaders/common.glsl` | rotation, hashes, colour and distance helpers          |
-| `*.go`                | the Shadertoy-compatible runner                        |
+| Path                  | Content                                              |
+| --------------------- | ---------------------------------------------------- |
+| `shaders/main.glsl`   | image pass: span masks, map(), fuzz, hairs, shading  |
+| `shaders/yarn.glsl`   | the yarn cross-section: plies, fibres, fibrils       |
+| `shaders/knit.glsl`   | knitting proof of concept (single pass)              |
+| `shaders/spans.glsl`  | Buffer A: the spans of every centre curve, per frame |
+| `shaders/curve.glsl`  | control polygons (weave and loop), Bezier helpers    |
+| `shaders/params.glsl` | every define, strand sizes, span counts              |
+| `shaders/common.glsl` | rotation, hashes, colour and distance helpers        |
+| `web/`                | WebGL2 player, gallery and the list of variants      |
+| `tools/site/`         | site build and thumbnail rendering (Playwright)      |
+| `*.go`                | the Shadertoy-compatible runner                      |

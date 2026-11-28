@@ -1,0 +1,70 @@
+[
+  {
+    "id": "weave",
+    "title": "Plain weave",
+    "text": "Three warp and three weft threads, each over one and under the next.",
+    "defines": []
+  },
+  {
+    "id": "knit",
+    "shader": "knit",
+    "title": "In the round",
+    "text": "Proof of concept after \u201cIn the round\u201d by emty01: a band knitted in the round, with rows pulled out.",
+    "defines": []
+  },
+  {
+    "id": "stockinette",
+    "shader": "knit",
+    "title": "Stockinette",
+    "text": "The knit stitch curve on a flat patch: each row's legs pass through the loops of the row below.",
+    "defines": ["FLAT=1", "UNRAVEL=0.0"]
+  },
+  {
+    "id": "loop",
+    "title": "Loop",
+    "text": "A single thread making a loose loop across itself.",
+    "defines": ["WEAVE=0"]
+  },
+  {
+    "id": "weave-2x2",
+    "title": "2x2 weave",
+    "text": "Two threads per direction, closer to the camera.",
+    "defines": ["N_WEAVE=2"]
+  },
+  {
+    "id": "bare",
+    "title": "No fuzz",
+    "text": "The weave without the fuzz halo: plies, fibres and fibrils only.",
+    "defines": ["FUZZ=0.0"]
+  },
+  {
+    "id": "hairs",
+    "title": "Stray hairs",
+    "text": "The loop with discrete hairs curling off the surface instead of the halo.",
+    "defines": ["WEAVE=0", "FUZZ=0.0", "HAIRS=1.0"]
+  },
+  {
+    "id": "four-ply",
+    "title": "Four plies",
+    "text": "Four plies with a tighter fibre twist.",
+    "defines": ["WEAVE=0", "N_PLY=4", "TWIST_FIB=-14.0"]
+  },
+  {
+    "id": "loose",
+    "title": "Loose and fuzzy",
+    "text": "Half the twist at every level and twice the fuzz.",
+    "defines": [
+      "WEAVE=0",
+      "TWIST_PLY=1.5",
+      "TWIST_FIB=-4.5",
+      "TWIST_SUB=3.5",
+      "FUZZ=2.0"
+    ]
+  },
+  {
+    "id": "coarse",
+    "title": "Two levels",
+    "text": "Plies of fibres without fibrils: smoother and faster.",
+    "defines": ["LEVELS=2"]
+  }
+]

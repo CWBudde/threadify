@@ -3,3 +3,8 @@ out/
 
 # reference image (kept locally, not versioned)
 reference/
+
+# site tooling and output
+node_modules/
+_site/
+/threadify
