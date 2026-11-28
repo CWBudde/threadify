@@ -187,14 +187,14 @@ func writeBundle(opt *options) error {
 	if len(srcs.buffers) > 0 {
 		var tabs, directives strings.Builder
 
-		for k, buf := range srcs.buffers {
-			bufPath := bufferBundlePath(opt.bundle, k)
+		for idx, buf := range srcs.buffers {
+			bufPath := bufferBundlePath(opt.bundle, idx)
 			bufName := filepath.Base(bufPath)
 			bufHeader := fmt.Sprintf("// Bundled from %s by threadify runner. Paste into Shadertoy's %s tab.\n",
-				buf.files[0], passName(k))
+				buf.files[0], passName(idx))
 
-			if k > 0 {
-				bufHeader += "// Set" + channelHint(k-1)
+			if idx > 0 {
+				bufHeader += "// Set" + channelHint(idx-1)
 			}
 
 			err = writeText(bufPath, bundle(buf, opt.defines, bufHeader))
@@ -202,8 +202,8 @@ func writeBundle(opt *options) error {
 				return err
 			}
 
-			fmt.Fprintf(&tabs, "// - %s into the %s tab\n", bufName, passName(k))
-			fmt.Fprintf(&directives, "// #buffer%s \"%s\"\n", bufferLetter(k), bufName)
+			fmt.Fprintf(&tabs, "// - %s into the %s tab\n", bufName, passName(idx))
+			fmt.Fprintf(&directives, "// #buffer%s \"%s\"\n", bufferLetter(idx), bufName)
 		}
 
 		header += "// Multipass: paste\n" + tabs.String() + "// and set" + channelHint(len(srcs.buffers)-1) +

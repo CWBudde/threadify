@@ -30,7 +30,7 @@ type source struct {
 const maxBuffers = 4
 
 // bufferLetter is the letter of buffer k: 'A' for 0.
-func bufferLetter(k int) string { return string(rune('A' + k)) }
+func bufferLetter(k int) string { return string("ABCD"[k]) }
 
 func (s *source) String() string {
 	return strings.Join(s.lines, "\n") + "\n"
@@ -103,11 +103,12 @@ func loadPasses(path string) (*passSources, error) {
 		return srcs, err
 	}
 
-	for k, rel := range srcs.image.buffers {
+	for idx, rel := range srcs.image.buffers {
 		if rel == "" {
-			for j := k + 1; j < maxBuffers; j++ {
+			for j := idx + 1; j < maxBuffers; j++ {
 				if srcs.image.buffers[j] != "" {
-					return srcs, fmt.Errorf("%s: #buffer%s without #buffer%s", srcs.image.bufferAt[j], bufferLetter(j), bufferLetter(k))
+					return srcs, fmt.Errorf("%s: #buffer%s without #buffer%s",
+						srcs.image.bufferAt[j], bufferLetter(j), bufferLetter(idx))
 				}
 			}
 
@@ -119,12 +120,12 @@ func loadPasses(path string) (*passSources, error) {
 
 		err = buf.include(root, dir, rel, map[string]bool{})
 		if err != nil {
-			return srcs, fmt.Errorf("%s: #buffer%s: %w", srcs.image.bufferAt[k], bufferLetter(k), err)
+			return srcs, fmt.Errorf("%s: #buffer%s: %w", srcs.image.bufferAt[idx], bufferLetter(idx), err)
 		}
 
 		for j, at := range buf.bufferAt {
 			if at != "" {
-				return srcs, fmt.Errorf("%s: Buffer %s cannot declare #buffer%s itself", at, bufferLetter(k), bufferLetter(j))
+				return srcs, fmt.Errorf("%s: Buffer %s cannot declare #buffer%s itself", at, bufferLetter(idx), bufferLetter(j))
 			}
 		}
 	}
