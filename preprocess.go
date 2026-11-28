@@ -153,13 +153,13 @@ func (s *source) include(root *os.Root, dir, rel string, seen map[string]bool) e
 	text := strings.ReplaceAll(string(data), "\r\n", "\n")
 	for i, line := range strings.Split(strings.TrimSuffix(text, "\n"), "\n") {
 		if match := bufferRe.FindStringSubmatch(line); match != nil {
-			k := int(match[1][0] - 'A')
-			if s.buffers[k] != "" {
+			idx := int(match[1][0] - 'A')
+			if s.buffers[idx] != "" {
 				return fmt.Errorf("%s:%d: second #buffer%s directive", path, i+1, match[1])
 			}
 
-			s.buffers[k] = filepath.Join(filepath.Dir(rel), match[2])
-			s.bufferAt[k] = fmt.Sprintf("%s:%d", path, i+1)
+			s.buffers[idx] = filepath.Join(filepath.Dir(rel), match[2])
+			s.bufferAt[idx] = fmt.Sprintf("%s:%d", path, i+1)
 
 			continue
 		}
